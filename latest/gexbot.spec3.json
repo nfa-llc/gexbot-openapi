@@ -3,7 +3,7 @@
   "info": {
     "title": "NFA gexbot API",
     "description": "NFA gexbot API",
-    "version": "2.31.0",
+    "version": "2.32.0",
     "termsOfService": "https://www.gexbot.com/terms-and-conditions",
     "contact": {
       "name": "gexbot support",
@@ -1207,6 +1207,77 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/hist/{ticker}/orderflow/statistics": {
+      "get": {
+        "summary": "Get 30-day rolling orderflow statistics for a ticker",
+        "description": "Returns the 30-day rolling orderflow statistics document for the ticker, including tau-power normalization exponents, distribution moments, sigma reference bands, and threshold presets. Call this route once per ticker and session to calibrate intraday orderflow normalization. Send the gexbot API key in the Authorization header with the Bearer scheme.",
+        "tags": [
+          "Orderflow",
+          "Quant"
+        ],
+        "security": [
+          {
+            "bearer_auth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ticker_in_path"
+          },
+          {
+            "$ref": "#/components/parameters/user_agent_header"
+          },
+          {
+            "$ref": "#/components/parameters/accept_header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK. Returns the rolling 30-day orderflow statistics document.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/no_store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/orderflow_statistics_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "$ref": "#/components/responses/403"
+          },
+          "404": {
+            "description": "Not Found. No orderflow statistics document exists for the ticker.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                },
+                "example": {
+                  "error": "Orderflow statistics not found for the requested ticker."
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/429"
+          },
+          "500": {
+            "$ref": "#/components/responses/500"
           }
         }
       }
@@ -2531,6 +2602,501 @@
           }
         },
         "type": "object"
+      },
+      "orderflow_metrics_summary": {
+        "type": "object",
+        "description": "Daily averages across the orderflow metrics for one session or rolling window.",
+        "properties": {
+          "zcvr": {
+            "type": "number",
+            "format": "double"
+          },
+          "ocvr": {
+            "type": "number",
+            "format": "double"
+          },
+          "zgr": {
+            "type": "number",
+            "format": "double"
+          },
+          "ogr": {
+            "type": "number",
+            "format": "double"
+          },
+          "zvanna": {
+            "type": "number",
+            "format": "double"
+          },
+          "ovanna": {
+            "type": "number",
+            "format": "double"
+          },
+          "zcharm": {
+            "type": "number",
+            "format": "double"
+          },
+          "ocharm": {
+            "type": "number",
+            "format": "double"
+          },
+          "agg_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_agg_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "agg_call_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_agg_call_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "agg_put_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_agg_put_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "dexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "gexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "cvroflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_dexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_gexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_cvroflow": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "orderflow_daily_summary": {
+        "type": "object",
+        "description": "Daily metric averages and optional quantiles and presets for one session.",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC timestamp for the session date."
+          },
+          "zcvr": {
+            "type": "number",
+            "format": "double"
+          },
+          "ocvr": {
+            "type": "number",
+            "format": "double"
+          },
+          "zgr": {
+            "type": "number",
+            "format": "double"
+          },
+          "ogr": {
+            "type": "number",
+            "format": "double"
+          },
+          "zvanna": {
+            "type": "number",
+            "format": "double"
+          },
+          "ovanna": {
+            "type": "number",
+            "format": "double"
+          },
+          "zcharm": {
+            "type": "number",
+            "format": "double"
+          },
+          "ocharm": {
+            "type": "number",
+            "format": "double"
+          },
+          "agg_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_agg_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "agg_call_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_agg_call_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "agg_put_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_agg_put_dex": {
+            "type": "number",
+            "format": "double"
+          },
+          "dexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "gexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "cvroflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_dexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_gexoflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "one_cvroflow": {
+            "type": "number",
+            "format": "double"
+          },
+          "tick_tau_alphas": {
+            "type": "object",
+            "nullable": true,
+            "description": "Fitted tau-power exponents for 1-second ticks keyed by metric name.",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "bucket_tau_alphas": {
+            "type": "object",
+            "nullable": true,
+            "description": "Fitted tau-power exponents for intraday buckets keyed by metric name.",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "metric_daily_quantiles": {
+            "type": "object",
+            "nullable": true,
+            "description": "Daily sigma quantiles for aggregated metrics keyed by metric name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/orderflow_sigma_band"
+            }
+          },
+          "tick_daily_quantiles": {
+            "type": "object",
+            "nullable": true,
+            "description": "Daily sigma quantiles for 1-second ticks keyed by metric name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/orderflow_sigma_band"
+            }
+          },
+          "tick_presets": {
+            "type": "object",
+            "nullable": true,
+            "description": "Daily 1-second tick threshold presets keyed by metric name and window.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/components/schemas/orderflow_preset_band"
+              }
+            }
+          },
+          "candle_5m_presets": {
+            "type": "object",
+            "nullable": true,
+            "description": "Daily 5-minute candle threshold presets keyed by metric name and window.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/components/schemas/orderflow_preset_band"
+              }
+            }
+          }
+        }
+      },
+      "orderflow_metric_statistics": {
+        "type": "object",
+        "description": "Normalization parameters, distribution moments, and sigma bands for one metric.",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "best_norm_mode": {
+            "type": "string"
+          },
+          "tau_alpha": {
+            "type": "number",
+            "format": "double"
+          },
+          "tick_tau_alpha": {
+            "type": "number",
+            "format": "double"
+          },
+          "best_distribution": {
+            "type": "string"
+          },
+          "moments": {
+            "$ref": "#/components/schemas/orderflow_moments"
+          },
+          "reference_bands": {
+            "$ref": "#/components/schemas/orderflow_reference_bands"
+          }
+        }
+      },
+      "orderflow_moments": {
+        "type": "object",
+        "description": "Distribution moments and end-of-day distortion ratios for one metric.",
+        "properties": {
+          "mean": {
+            "type": "number",
+            "format": "double"
+          },
+          "std": {
+            "type": "number",
+            "format": "double"
+          },
+          "median": {
+            "type": "number",
+            "format": "double"
+          },
+          "mad": {
+            "type": "number",
+            "format": "double"
+          },
+          "iqr": {
+            "type": "number",
+            "format": "double"
+          },
+          "skewness": {
+            "type": "number",
+            "format": "double"
+          },
+          "excess_kurtosis": {
+            "type": "number",
+            "format": "double"
+          },
+          "raw_eod_distortion_ratio": {
+            "type": "number",
+            "format": "double"
+          },
+          "norm_eod_distortion_ratio": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "orderflow_reference_bands": {
+        "type": "object",
+        "description": "Empirical, parametric, and normalized sigma reference bands for one metric.",
+        "properties": {
+          "empirical": {
+            "$ref": "#/components/schemas/orderflow_sigma_band"
+          },
+          "parametric": {
+            "$ref": "#/components/schemas/orderflow_sigma_band"
+          },
+          "normalized_parametric": {
+            "$ref": "#/components/schemas/orderflow_sigma_band"
+          },
+          "tick_1s_normalized": {
+            "$ref": "#/components/schemas/orderflow_sigma_band"
+          }
+        }
+      },
+      "orderflow_sigma_band": {
+        "type": "object",
+        "description": "Symmetric normal-equivalent quantile levels across negative and positive sigma bands.",
+        "properties": {
+          "m3s": {
+            "type": "number",
+            "format": "double"
+          },
+          "m2s": {
+            "type": "number",
+            "format": "double"
+          },
+          "m1_5s": {
+            "type": "number",
+            "format": "double"
+          },
+          "m1s": {
+            "type": "number",
+            "format": "double"
+          },
+          "median": {
+            "type": "number",
+            "format": "double"
+          },
+          "p1s": {
+            "type": "number",
+            "format": "double"
+          },
+          "p1_5s": {
+            "type": "number",
+            "format": "double"
+          },
+          "p2s": {
+            "type": "number",
+            "format": "double"
+          },
+          "p3s": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "orderflow_threshold_presets": {
+        "type": "object",
+        "nullable": true,
+        "description": "Raw and normalized threshold presets across 1-second ticks and aggregated candles.",
+        "properties": {
+          "tick_1s": {
+            "type": "object",
+            "description": "One-second tick threshold presets keyed by flow name and window.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/components/schemas/orderflow_preset_band"
+              }
+            }
+          },
+          "candle_sum_by_minutes": {
+            "type": "object",
+            "description": "Candle threshold presets keyed by minute interval, flow name, and window.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/orderflow_preset_band"
+                }
+              }
+            }
+          }
+        }
+      },
+      "orderflow_preset_band": {
+        "type": "object",
+        "description": "One-sided raw and tau-normalized threshold bands for a flow preset.",
+        "properties": {
+          "nonzero_rate": {
+            "type": "number",
+            "format": "double"
+          },
+          "tau_alpha": {
+            "type": "number",
+            "format": "double"
+          },
+          "sigma_1": {
+            "type": "number",
+            "format": "double"
+          },
+          "sigma_1_5": {
+            "type": "number",
+            "format": "double"
+          },
+          "sigma_2": {
+            "type": "number",
+            "format": "double"
+          },
+          "sigma_3": {
+            "type": "number",
+            "format": "double"
+          },
+          "norm_sigma_1": {
+            "type": "number",
+            "format": "double"
+          },
+          "norm_sigma_1_5": {
+            "type": "number",
+            "format": "double"
+          },
+          "norm_sigma_2": {
+            "type": "number",
+            "format": "double"
+          },
+          "norm_sigma_3": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "orderflow_statistics_response": {
+        "type": "object",
+        "description": "Rolling orderflow statistics document for a ticker.",
+        "required": [
+          "date",
+          "ticker",
+          "history",
+          "rolling_average",
+          "schema_version",
+          "lookback_sessions",
+          "bucket_minutes"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC timestamp of the latest included session."
+          },
+          "ticker": {
+            "$ref": "#/components/schemas/ticker"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/orderflow_daily_summary"
+            }
+          },
+          "rolling_average": {
+            "$ref": "#/components/schemas/orderflow_metrics_summary"
+          },
+          "schema_version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lookback_sessions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bucket_minutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "metrics": {
+            "type": "object",
+            "nullable": true,
+            "description": "Fitted metric statistics keyed by metric name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/orderflow_metric_statistics"
+            }
+          },
+          "threshold_presets": {
+            "$ref": "#/components/schemas/orderflow_threshold_presets"
+          }
+        }
       },
       "category_classic": {
         "type": "string",
