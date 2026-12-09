@@ -13,8 +13,7 @@ info:
   termsOfService: https://www.gexbot.com/terms-and-conditions
   contact:
     name: gexbot support
-    url: https://docs.gexbot.com/
-    email: support@gexbot.com
+    url: https://www.gexbot.com/support#contact-support
 externalDocs:
   description: The complete gexbot documentation. Agents can read https://docs.gexbot.com/llms.txt as markdown.
   url: https://docs.gexbot.com/
