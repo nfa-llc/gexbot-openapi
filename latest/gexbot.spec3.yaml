@@ -9,7 +9,7 @@ openapi: 3.0.1
 info:
   title: NFA gexbot API
   description: NFA gexbot API
-  version: 2.32.1
+  version: 2.33.0
   termsOfService: https://www.gexbot.com/terms-and-conditions
   contact:
     name: gexbot support
@@ -2663,6 +2663,11 @@ components:
                   type: boolean
                 tier:
                   type: string
+                addons:
+                  type: array
+                  items:
+                    type: string
+                  description: The skewbot add-ons of the account. Empty when the account holds none. `api` gives the `skewbot_api_access` permission while `active` is true, except during a skewbot trial.
                 status:
                   type: string
                   description: The Stripe status of the skewbot subscription, with the same values as the gexbot status.
@@ -2674,7 +2679,7 @@ components:
           type: array
           items:
             type: string
-          description: One entry for each permission flag that the account holds.
+          description: One entry for each permission flag that the account holds. For example, an active skewbot subscription with the `api` add-on gives `skewbot_api_access` outside a trial.
         account:
           type: object
           description: Account-shape flags. Each flag explains an authorization result that the levels alone do not.
