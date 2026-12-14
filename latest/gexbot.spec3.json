@@ -3,7 +3,7 @@
   "info": {
     "title": "NFA gexbot API",
     "description": "NFA gexbot API",
-    "version": "2.33.2",
+    "version": "2.34.0",
     "termsOfService": "https://www.gexbot.com/terms-and-conditions",
     "contact": {
       "name": "gexbot support",
@@ -1213,7 +1213,7 @@
     "/hist/{ticker}/orderflow/statistics": {
       "get": {
         "summary": "Get 30-day rolling orderflow statistics for a ticker",
-        "description": "Returns the 30-day rolling orderflow statistics document for the ticker, including tau-power normalization exponents, distribution moments, sigma reference bands, and threshold presets. Call this route once per ticker and session to calibrate intraday orderflow normalization. Send the gexbot API key in the Authorization header with the Bearer scheme.",
+        "description": "Returns the 30-day rolling orderflow statistics document for the ticker, including tau-power normalization exponents, distribution moments, sigma reference bands, and threshold presets. Call this route once per ticker and session to calibrate intraday orderflow normalization. Send the query parameter date to get the statistics as they were before a past session. Send the gexbot API key in the Authorization header with the Bearer scheme.",
         "tags": [
           "Orderflow",
           "Quant"
@@ -1226,6 +1226,17 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/ticker_in_path"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "example": "2026-11-10",
+            "description": "Optional. A session date in YYYY-MM-DD format. The route then returns the statistics as they were before that session. The values hold no data of that session or of a later session, so a study of a past session has no lookahead bias. If no earlier statistics exist, the route returns the latest statistics. Omit the parameter to get the latest statistics."
           },
           {
             "$ref": "#/components/parameters/user_agent_header"
