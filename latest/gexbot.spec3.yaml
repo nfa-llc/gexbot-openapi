@@ -9,7 +9,7 @@ openapi: 3.0.1
 info:
   title: NFA gexbot API
   description: NFA gexbot API
-  version: 2.33.1
+  version: 2.33.2
   termsOfService: https://www.gexbot.com/terms-and-conditions
   contact:
     name: gexbot support
@@ -121,7 +121,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/error_response"
               example:
-                error: 'Failed to get redis chart data: null or zero length'
+                error: 'Failed to get chart data: null or zero length'
       tags:
         - Orderflow
         - Quant
