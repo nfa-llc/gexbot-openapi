@@ -3,7 +3,7 @@
   "info": {
     "title": "NFA gexbot API",
     "description": "NFA gexbot API",
-    "version": "2.34.0",
+    "version": "2.34.1",
     "termsOfService": "https://www.gexbot.com/terms-and-conditions",
     "contact": {
       "name": "gexbot support",
@@ -1600,7 +1600,17 @@
             "$ref": "#/components/responses/401"
           },
           "403": {
-            "$ref": "#/components/responses/403"
+            "description": "Forbidden. Three cases:\n\n* The key is not a Research API key. The body is empty.\n* The email address of the account is not verified:\n  `{\"error\": \"Verify your email address to use gexbot research.\"}`.\n* A restricted commercial key asks for a format that it cannot get:\n  `{\"error\": \"This research data format is not available for restricted commercial access.\"}`.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error_response"
+                },
+                "example": {
+                  "error": "Verify your email address to use gexbot research."
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/429"
